@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>The Five-Season Paper Roadtrip</title>
+  <link rel="icon" href="data:," />
+  <script>if (new URLSearchParams(location.search).has('rec') || new URLSearchParams(location.search).has('capture')) document.documentElement.classList.add('is-rec');</script>
+  <style>
+    html, body { margin: 0; height: 100dvh; overflow: hidden; background: #b4b572; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+    .loading-card { position: fixed; inset: 0; display: grid; place-items: center; background: #efe6d4; color: #4a3728; font: italic 16px/1.4 Georgia, 'Times New Roman', serif; letter-spacing: 0.05em; z-index: 20; }
+    .sound-btn { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 34px; height: 34px; display: grid; place-items: center; color: #f8f1e2; background: rgba(34, 24, 16, 0.34); border: none; border-radius: 999px; cursor: pointer; z-index: 12; opacity: 0.72; transition: opacity 0.2s, background 0.2s; padding: 0; }
+    .sound-btn:hover { opacity: 1; background: rgba(34, 24, 16, 0.58); }
+    .sound-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .is-rec #sound-btn, .is-rec .loading-card { display: none !important; }
+  </style>
+</head>
+<body data-standalone="1">
+  <div class="loading-card" id="loading-card">Unfolding five seasons&hellip;</div>
+  <button class="sound-btn" id="sound-btn" type="button" aria-label="Toggle sound"></button>
+  <script defer src="./app.js"></script>
+</body>
+</html>
