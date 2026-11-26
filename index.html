@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>The Five-Season Paper Roadtrip</title>
+  <title>Paper Roadtrip Racing</title>
   <link rel="icon" href="data:," />
   <script>if (new URLSearchParams(location.search).has('rec') || new URLSearchParams(location.search).has('capture')) document.documentElement.classList.add('is-rec');</script>
   <style>
@@ -13,12 +13,38 @@
     .sound-btn { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); width: 34px; height: 34px; display: grid; place-items: center; color: #f8f1e2; background: rgba(34, 24, 16, 0.34); border: none; border-radius: 999px; cursor: pointer; z-index: 12; opacity: 0.72; transition: opacity 0.2s, background 0.2s; padding: 0; }
     .sound-btn:hover { opacity: 1; background: rgba(34, 24, 16, 0.58); }
     .sound-btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-    .is-rec #sound-btn, .is-rec .loading-card { display: none !important; }
+    .race-help { position: fixed; left: 16px; top: 16px; padding: 10px 14px; border-radius: 10px; background: rgba(48,35,25,.68); color: #fff8e9; font: 14px/1.5 system-ui, sans-serif; pointer-events: none; }
+    .mobile-controls, .mobile-pause { display: none; }
+    @media (pointer: coarse) {
+      .race-help { display: none; }
+      .sound-btn { top: max(14px, env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); bottom: auto; width: 44px; height: 44px; opacity: 1; }
+      .mobile-pause { display: grid; position: fixed; top: max(14px, env(safe-area-inset-top)); left: max(14px, env(safe-area-inset-left)); z-index: 12; }
+      .mobile-controls { display: flex; position: fixed; z-index: 12; left: max(16px, env(safe-area-inset-left)); right: max(16px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); justify-content: space-between; align-items: end; pointer-events: none; }
+      .steer-controls { display: flex; gap: 10px; }
+      .touch-button, .mobile-pause { width: 58px; height: 58px; padding: 0; place-items: center; border: 1px solid rgba(255,248,231,.42); border-radius: 50%; background: rgba(49,37,29,.62); color: #fff8e9; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+      .touch-button { display: grid; pointer-events: auto; }
+      .mobile-pause { width: 44px; height: 44px; }
+      .touch-button:active, .touch-button.is-held, .mobile-pause:active { background: rgba(112,76,50,.9); transform: scale(.95); }
+      .touch-button:focus-visible, .mobile-pause:focus-visible { outline: 3px solid #fff8e9; outline-offset: 3px; }
+      .touch-button svg, .mobile-pause svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .brake-button { width: 64px; height: 64px; font: 600 10px/1 system-ui, sans-serif; letter-spacing: .08em; }
+    }
+    .is-rec .mobile-controls, .is-rec .mobile-pause, .is-rec #sound-btn, .is-rec .loading-card { display: none !important; }
   </style>
 </head>
 <body data-standalone="1">
   <div class="loading-card" id="loading-card">Unfolding five seasons&hellip;</div>
+  <div class="race-help"><strong>Paper Roadtrip Racing</strong><br>Left / right or A / D: steer<br>Up / down or W / S: change speed<br>Space: pause &middot; 1-5: change season</div>
+  <button class="mobile-pause" id="mobile-pause" type="button" aria-label="Pause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button>
+  <div class="mobile-controls" aria-label="Driving controls">
+    <div class="steer-controls">
+      <button class="touch-button" type="button" data-drive="ArrowLeft" aria-label="Steer left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+      <button class="touch-button" type="button" data-drive="ArrowRight" aria-label="Steer right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+    </div>
+    <button class="touch-button brake-button" type="button" data-drive="ArrowDown" aria-label="Brake">BRAKE</button>
+  </div>
   <button class="sound-btn" id="sound-btn" type="button" aria-label="Toggle sound"></button>
   <script defer src="./app.js"></script>
+  <script defer src="./mobile-controls.js"></script>
 </body>
 </html>
